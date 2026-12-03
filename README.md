@@ -2,6 +2,14 @@
 
 Authors: Wenqi Zhu, Jingjing Wei, Kai Zou and Ping Nie.
 
+Wenqi Zhu — Mathematical Institute, Woodstock Road, University of Oxford, Oxford, UK, OX2 6GG — wenqi.zhu@maths.ox.ac.uk
+
+Jingjing Wei
+
+Kai Zou — Mathematical & Engineering Sciences, King's College London, UK — kz@netmind.ai
+
+Ping Nie — David R. Cheriton School of Computer Science, University of Waterloo — ping.nie@uwaterloo.ca
+
 Read the [paper](paper/main.pdf) and its [LaTeX source](paper/main.tex); the plain-text proofs and exact verification material are in [verification](verification/).
 
 ## Main theorem

@@ -5,12 +5,18 @@ message: "If you use this work, please cite it using these metadata."
 authors:
   - family-names: "Zhu"
     given-names: "Wenqi"
+    affiliation: "Mathematical Institute, Woodstock Road, University of Oxford, Oxford, UK, OX2 6GG"
+    email: "wenqi.zhu@maths.ox.ac.uk"
   - family-names: "Wei"
     given-names: "Jingjing"
   - family-names: "Zou"
     given-names: "Kai"
+    affiliation: "Mathematical & Engineering Sciences, King's College London, UK"
+    email: "kz@netmind.ai"
   - family-names: "Nie"
     given-names: "Ping"
+    affiliation: "David R. Cheriton School of Computer Science, University of Waterloo"
+    email: "ping.nie@uwaterloo.ca"
 repository-code: "https://github.com/erenup/convex-ternary-sextics-sos"
 license: MIT
 type: software
