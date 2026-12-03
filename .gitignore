@@ -1,0 +1,9 @@
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+paper/*.out
+*.toc
+__pycache__/

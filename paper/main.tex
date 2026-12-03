@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hsp}{H}
+\newcommand{\Sig}{\Sigma}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\dd}{\,\mathrm d}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Convex Ternary Sextics and a Counterexample to Blekherman's Conjecture 7.3}
+\author{Wenqi Zhu \and Jingjing Wei \and Kai Zou \and Ping Nie}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that every convex homogeneous polynomial of degree six in three real variables is a sum of squares of real cubic forms. The proof combines the extreme-ray description of the dual sum-of-squares cone with a degree computation for a map of the two-sphere. The degree is obtained from the Eisenbud--Levine--Khimshiashvili signature formula and equals $\pm7$ for a definite net of cubics. A density argument then handles all definite nets. We also give an explicit net of real cubics over $\mathbb Q(\sqrt2)$ that satisfies the hypotheses of Blekherman's Conjecture 7.3 in the $(3,6)$ case but has no transverse pair of cubics with nine real intersection points.
+\end{abstract}
+
+\section{Introduction}
+
+The main result is the following.
+
+\begin{theorem}[Convex ternary sextics are sums of squares]
+Let $p\in\R[x_1,x_2,x_3]$ be homogeneous of degree six. If $p$ is convex on $\R^3$, then
+\[
+ p=f_1^2+\cdots+f_r^2
+\]
+for some homogeneous cubic forms $f_1,\ldots,f_r\in\R[x_1,x_2,x_3]$.
+\end{theorem}
+
+The question whether every convex form is a sum of squares was asked by Parrilo in 2007; Blekherman showed that convex forms that are not sums of squares exist in many variables \cite{Blekherman2009}. Hilbert's theorem leaves the ternary sextic and quaternary quartic cases as the first nonautomatic cases. El Khadir proved the quaternary quartic case and reduced the ternary sextic case to Blekherman's Conjecture 7.3 \cite{ElKhadir2020}. The proof below avoids the conjecture for the exceptional nets by proving the required dual inequality on a dense family and passing to the limit. What is new is Propositions~\ref{prop:degree} and~\ref{prop:density} and the limit argument.
+
+Our second result records the limitation of the conjectural formulation.
+
+\begin{theorem}[A counterexample to Blekherman's Conjecture 7.3]
+Put $k=1+\sqrt2$ and
+\begin{align*}
+ f_1&=x(x^2+y^2-kz^2),\\
+ f_2&=y(y^2+z^2-kx^2),\\
+ f_3&=z(z^2+x^2-ky^2),
+\end{align*}
+ and let $W=\langle f_1,f_2,f_3\rangle$. A \emph{transverse pair} is a pair of elements of $W$ with nine distinct common zeros in $\PP^2(\C)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $W$ has no common zero in $\PP^2(\C)$;
+\item the residue form of $W$ is definite, so its annihilating functional generates an extreme ray of the dual sum-of-squares cone;
+\item $J=\det DF\leq0$ on $\R^3$, where $F=(f_1,f_2,f_3)$;
+\item every transverse pair in $W$ has exactly seven real common zeros and one complex-conjugate pair.
+\end{enumerate}
+Consequently, $W$ satisfies the hypothesis of Conjecture 7.3 in the $(3,6)$ case and fails its conclusion.
+\end{theorem}
+
+The central geometric ingredient is the following degree statement, proved in Section~\ref{sec:degree}.
+
+\begin{proposition}
+Let $W$ be a three-dimensional space of real ternary cubics without a common zero in $\PP^2(\C)$, with definite residue form, and let $F=(f_1,f_2,f_3)$ be a basis. If $DF(x)$ has rank at least two for every real $x\ne0$, then $W$ contains two cubics meeting in nine distinct real points.
+\end{proposition}
+
+\section{Preliminaries and duality}
+For $d\geq0$, let $H_d$ denote the real vector space of homogeneous forms of degree $d$ in $x=(x_1,x_2,x_3)$. Thus $\dim H_3=10$ and $\dim H_6=28$. Let $\mathcal C\subset H_6$ be the cone of convex sextics and let
+\[
+ \Sig=\left\{\sum_i f_i^2:f_i\in H_3\right\}
+\]
+be the cone of sums of squares of cubics.
+
+If $p\in H_6$ and $P$ is its symmetric six-linear polarization, then
+\begin{equation}\label{eq:hessian}
+ D^2p(a)[b,b]=30P(a^4,b^2).
+\end{equation}
+Consequently $p\in\mathcal C$ if and only if $P(a^4,b^2)\geq0$ for all $a,b\in\R^3$. In particular,
+\begin{equation}\label{eq:nonnegative}
+ p(a)=\frac1{30}D^2p(a)[a,a]\geq0.
+\end{equation}
+
+The sum-of-squares cone is closed and convex. Indeed, if $m$ is the vector of the ten cubic monomials, then every element of $\Sig$ has the form $m^TGm$ with $G\succeq0$. The matrix $\Gamma=\int_{S^2}mm^T\dd\omega$ is positive definite. Thus convergence of $m^TG_jm$ bounds $\operatorname{tr}(G_j)$, and a convergent subsequence of the positive semidefinite matrices gives a positive semidefinite Gram matrix for the limit.
+
+For a linear functional $\ell\in H_6^*$, write
+\[
+ B_\ell(f,g)=\ell(fg),\qquad Q_\ell(f)=\ell(f^2),\qquad f,g\in H_3.
+\]
+Since products of cubic monomials span $H_6$,
+\[
+ \Sig^*=\{\ell:\ell\geq0\text{ on }\Sig\}=\{\ell:Q_\ell\succeq0\}.
+\]
+Let $e$ be the sum of the squares of the ten cubic monomials. For $\ell\in\Sig^*$, $\ell(e)$ is the trace of a positive semidefinite moment matrix, and $\ell(e)=0$ only for $\ell=0$. Hence the slice $\{\ell\in\Sig^*: \ell(e)=1\}$ is compact and convex. If $p\notin\Sig$, separation and decomposition into extreme rays give an extreme ray generator $\ell$ with $\ell(p)<0$.
+
+\section{Nets and extreme rays}
+\begin{definition}
+A \emph{net} is a three-dimensional subspace $W\subset H_3$. Let $G$ be the open set of nets with no common zero in $\PP^2(\C)$.
+\end{definition}
+
+For $W\in G$, choose a basis $f_1,f_2,f_3$ and put $I=(f_1,f_2,f_3)$ and $A_W=\R[x]/I$. Macaulay's theorem, in the form used in Blekherman's extreme-ray analysis \cite{Blekherman2012}, gives
+\begin{equation}\label{eq:hilbert}
+ \operatorname{Hilb}(A_W)=(1,3,6,7,6,3,1),
+\end{equation}
+and the multiplication pairing $A_3\times A_3\to A_6\cong\R$ is perfect. In particular, $I_6=W\cdot H_3$ has dimension $27$.
+
+Let $\ell_W$ span the line of functionals on $H_6$ vanishing on $W\cdot H_3$. Then
+\[
+ \ker B_{\ell_W}=W,
+\]
+and $B_{\ell_W}$ induces a nondegenerate symmetric form on $H_3/W$, of dimension seven. Call $W$ \emph{definite} if this form is definite, and let $D\subset G$ be the set of definite nets. For $W\in D$, exactly one choice of sign gives $Q_{\ell_W}\succeq0$; normalize it by $\ell_W(e)=1$.
+
+\begin{proposition}[Extreme rays]
+Every extreme ray of $\Sig^*$ is generated either by a point evaluation $p\mapsto p(v)$, with $v\ne0$, or by $\ell_W$ for a definite net $W\in D$.
+\end{proposition}
+\begin{proof}
+For an extreme ray generator $\ell$, \cite[Corollary~2.3]{Blekherman2012} gives either that $Q_\ell$ has rank one or that the forms in $\ker Q_\ell$ have no common projective zero. In the rank-one case, \cite[Lemma~2.4]{Blekherman2012} and positive semidefiniteness show that $\ell$ is a positive multiple of a point evaluation. Otherwise $\dim\ker Q_\ell=3$ by \cite[Theorem~2.7]{Blekherman2012}, the kernel is a net in $G$, and \cite[Lemma~2.6]{Blekherman2012} gives that $\ell$ vanishes on $W\cdot H_3$. Hence it is a multiple of $\ell_W$; positive semidefiniteness makes the induced form on $H_3/W$ definite.
+\end{proof}
+
+The set $G$ is open because $W\in G$ is equivalent to $W\cdot H_4=H_7$, a maximal-rank condition. On $G$, the coefficient matrix of the products $f_i x^\alpha$ has constant rank $27$, so the annihilator line varies continuously. The signature of the induced rank-seven form is locally constant; therefore $D$ is open and $W\mapsto\ell_W$ is continuous on $D$ after the normalization $\ell_W(e)=1$.
+
+\section{The real-pencil inequality}
+\begin{proposition}[El Khadir's first requirement]
+\label{prop:pencil}
+Let $W\in D$. If two elements of $W$ have nine distinct common zeros in $\PP^2(\C)$, all real, then $\ell_W(p)\geq0$ for every $p\in\mathcal C$.
+\end{proposition}
+This is the first requirement in \cite[Theorem~6.1]{ElKhadir2020}, based on \cite[Theorem~3.1]{ElKhadir2020} and \cite[Lemma~4.1, Theorem~6.1]{Blekherman2012}; we give a self-contained proof.
+\begin{proof}
+Let $v_1,\ldots,v_9\in\R^3$ represent the nine points and let $\operatorname{ev}$ be evaluation at them. Two independent elements of $W$ have no common component, since a common component would meet the zero set of a third element of $W$. Bezout and Noether's theorem imply
+\[
+ \ker(\operatorname{ev}:H_3\to\R^9)=\langle f_1,f_2\rangle,
+\]
+so $\operatorname{ev}(H_3)=u^\perp$ for a nonzero relation $u=(u_i)$. Moreover $\operatorname{ev}:H_6\to\R^9$ is onto. Every $u_i$ is nonzero: otherwise three independent cubics would pass through eight points, contradicting Chasles' theorem \cite{EisenbudGreenHarris1996} that a cubic through eight of the nine complete-intersection points passes through the ninth.
+
+Since $\ell_W$ vanishes on $f_1H_3+f_2H_3=\ker(\operatorname{ev}|_{H_6})$, by Noether's theorem for complete intersections \cite{Fulton2008} there are unique weights $a_i$ with
+\[
+ \ell_W(p)=\sum_i a_i p(v_i).
+\]
+Complete $f_1,f_2$ to a basis $f_1,f_2,f_3$ of $W$. From $\ell_W(f_3g)=0$ for every cubic $g$ we obtain $a_i f_3(v_i)=\kappa u_i$, with $\kappa\ne0$; in particular all $a_i$ are nonzero. The restriction of $Q_{\ell_W}$ to $u^\perp$ is the diagonal form $\sum_i a_i t_i^2$, so it cannot have two negative weights. It cannot have all positive weights because it vanishes on the nonzero vector $\operatorname{ev}(f_3)$. Thus, after relabeling,
+\[
+ a_9<0<a_1,\ldots,a_8.
+\]
+The relation $\operatorname{ev}(f_3)\in u^\perp$ gives
+\begin{equation}\label{eq:relation}
+ \sum_{i=1}^9\frac{u_i^2}{a_i}=0.
+\end{equation}
+
+Write $c_i=-u_i/u_9$ for $i\leq8$, so $v_9^{(3)}=\sum_{i\leq8}c_i v_i^{(3)}$. If $\Pi_{ij}=P(v_i^3,v_j^3)$, put $b_i=c_i^2|a_9|/a_i>0$. Equation~\eqref{eq:relation} gives $\sum_{i\leq8}b_i=1$, and a Lagrange identity yields
+\begin{equation}\label{eq:lagrange}
+ \frac{\ell_W(p)}{|a_9|}
+ =\sum_{i<j\leq8}b_ib_j\left(s_i^2\Pi_{ii}+s_j^2\Pi_{jj}-2s_is_j\Pi_{ij}\right),
+ \qquad s_i=\frac{c_i}{b_i}.
+\end{equation}
+
+For fixed $i<j$, set $X=s_i^{1/3}v_i$ and $Y=s_j^{1/3}v_j$, using real cube roots. The bracket in~\eqref{eq:lagrange} is
+\[
+ p(X)+p(Y)-2P(X^3,Y^3).
+\]
+Writing $\lambda=X-Y$ and $\sigma=X+Y$, the identity
+\begin{equation}\label{eq:cubicidentity}
+ p(X)+p(Y)-2P(X^3,Y^3)=\frac1{16}\left[p(\lambda)+6P(\lambda^4,\sigma^2)+9P(\lambda^2,\sigma^4)\right]
+\end{equation}
+follows by polarizing $4(X^3-Y^3)=\lambda(\lambda^2+3\sigma^2)$. The three terms on the right are nonnegative for $p\in\mathcal C$ by~\eqref{eq:hessian} and~\eqref{eq:nonnegative}. Thus every bracket in~\eqref{eq:lagrange} is nonnegative and $\ell_W(p)\geq0$.
+\end{proof}
+
+\section{The degree argument}\label{sec:degree}
+\begin{proposition}[Nine real points for generic definite nets]
+\label{prop:degree}
+Let $W\in D$ have basis $F=(f_1,f_2,f_3)$, and let $J=\det DF$. If $\rank DF(x)\geq2$ for every real $x\ne0$, then two elements of $W$ meet in nine distinct real points in $\PP^2(\C)$.
+\end{proposition}
+\begin{proof}
+Because $W$ has no complex projective zero, $F$ has no real zero except the origin. Thus
+\[
+ \phi=F/|F|:S^2\longrightarrow S^2
+\]
+is real analytic.
+
+\paragraph{Step 1: the degree is $\pm7$.}
+The Eisenbud--Levine--Khimshiashvili formula \cite{EisenbudLevine1977} applies to smooth germs. Its local algebra is
+\[
+ Q(F)=\{\text{smooth germs at }0\}/(f_1,f_2,f_3).
+\]
+Since $A_7=0$, the ideal contains every degree-seven monomial. Taylor's formula therefore identifies $Q(F)$ with $A_W=\R[x]/I$, of dimension $27$. The class of $J$ spans the socle $A_6$. Choose a linear functional $\lambda$ on $A_W$ which is zero outside $A_6$ and agrees there with one of $\pm\ell_W$, chosen so that $\lambda(J)>0$. The Eisenbud--Levine--Khimshiashvili theorem says that the form $(a,b)\mapsto\lambda(ab)$ is nondegenerate and has signature equal to the local degree of $F$, which is $\deg\phi$.
+
+The grading makes $A_i$ orthogonal to $A_j$ unless $i+j=6$. The subspaces $A_0\oplus A_1\oplus A_2$ and $A_4\oplus A_5\oplus A_6$ are totally isotropic, each of dimension ten, and their sum is orthogonal to $A_3$. The hyperbolic part has signature zero, so the signature is the signature of the restriction to $A_3=H_3/W$, namely $\pm7$. Hence $\deg\phi=\pm7$.
+
+\paragraph{Step 2: compare signs.}
+For $x\in S^2$, put $y=\phi(x)$. In positively oriented orthonormal bases $(e_1,e_2,x)$ and $(e'_1,e'_2,y)$, Euler's identity gives
+\[
+ DF(x)=\begin{pmatrix}A&0\\ *&3|F(x)|\end{pmatrix},\qquad
+ d\phi_x=A/|F(x)|.
+\]
+Thus
+\begin{equation}\label{eq:jacobian}
+ J(x)=3|F(x)|\det A,
+\end{equation}
+and $\rank DF(x)=1+\rank d\phi_x$. Therefore $J$ and the local orientation sign of $\phi$ agree, including their zero sets.
+
+\paragraph{Step 3: fibres.}
+For $y\in S^2$, let $W_y=\{c\cdot F:c\perp y\}$. Its two generators have no common component, so Bezout's theorem \cite{Fulton2008} gives at most nine common points with multiplicity. The fibre $\phi^{-1}(y)$ is in bijection with the real common zeros of $W_y$, choosing one of $x$ and $-x$ because $F$ is odd.
+
+If $x\in\phi^{-1}(y)$ and $J(x)\ne0$, the two gradients of a basis of $W_y$ are the first two rows of $DF(x)$, restricted to $x^\perp$. Euler's identity gives $\nabla h(x)\cdot x=3h(x)=0$, so the gradients lie in $x^\perp$ and are independent. The intersection is therefore transverse and has multiplicity one. Bezout's bound above implies in particular that every fibre is finite.
+
+\paragraph{Step 4: signed fibre count.}
+Write $\deg\phi=7\varepsilon$ with $\varepsilon\in\{\pm1\}$. For a regular value $y$, let $N_+$ and $N_-$ count points with $\varepsilon J>0$ and $\varepsilon J<0$. Then
+\[
+ N_+-N_-=7,
+ \qquad N_++N_-\leq9,
+\]
+so $(N_+,N_-)=(7,0)$ or $(8,1)$.
+
+\paragraph{Step 5: a wrong-sign point gives nine real points.}
+If $\varepsilon J(x_0)<0$, the map $\phi$ is a local diffeomorphism on the open set $U=\{\varepsilon J<0\}$, so $\phi(U)$ is open and, by Sard's theorem, contains a regular value. For that value $N_-\geq1$, hence $(N_+,N_-)=(8,1)$. The corresponding pencil has nine distinct real common zeros, all of multiplicity one.
+
+\paragraph{Step 6: the semidefinite alternative is impossible.}
+Suppose $\varepsilon J\geq0$ everywhere. At points where $J\ne0$, $\phi$ is a local diffeomorphism. At a zero of $J$, the rank assumption gives $\rank DF=2$ and hence $\rank d\phi=1$. Choose analytic coordinates in which $\phi(u,v)=(u,g(u,v))$. The Jacobian is a nonzero factor times $\partial g/\partial v$, so it has one sign in a small rectangle. For fixed $u$, the analytic function $v\mapsto g(u,v)$ is monotone; it cannot be constant on an interval because all fibres are finite. Hence it is strictly monotone, and $\phi$ is locally injective. Invariance of domain makes $\phi$ a local homeomorphism. A local homeomorphism from compact $S^2$ to $S^2$ is a covering, hence a homeomorphism because $S^2$ is simply connected, contradicting $\deg\phi=\pm7$.
+\end{proof}
+
+The finiteness of the fibres is essential here: the map $(u,v)\mapsto(v,uv^2)$ has Jacobian $-v^2\leq0$ and rank at least one, but collapses the line $v=0$.
+
+\begin{remark}[Weights and Jacobians]
+The following identity is useful for comparing the real-pencil weights with the orientation signs, although it is not needed in the proof. In the setting of Proposition~\ref{prop:pencil}, if $a_i$ are the weights and $J(v_i)$ the homogeneous Jacobian values, then $a_iJ(v_i)$ is independent of $i$. Indeed, the Cayley--Bacharach relation identifies the relation coefficients with a constant multiple of the reciprocals of the affine Jacobians by the Euler--Jacobi formula. Euler's identity then gives the claimed product identity. In the transverse case this identifies the unique negative weight with the unique opposite orientation sign.
+\end{remark}
+
+\begin{proposition}[Density]
+\label{prop:density}
+Let $W_0\in D$ have basis $F_0$, and set
+\[
+ F_*=(x_1^3+x_2^2x_3,\ x_2^3+x_3^2x_1,\ x_3^3+x_1^2x_2).
+\]
+For $F_t=F_0+t(F_*-F_0)$, all sufficiently small nonzero $t$ outside a finite set give a definite net whose Jacobian has rank at least two at every nonzero complex point.
+\end{proposition}
+\begin{proof}
+For small $|t|$, independence and definiteness persist. Let $M_t$ be the span of the nine two-by-two minors of $DF_t$ multiplied by quadratic monomials. Their coefficient matrix has polynomial entries in $t$. For $t=1$, the minors for $F_*$ span all $28$ sextics; hence a $28\times28$ minor is a nonzero polynomial in $t$. Away from its finite zero set, the span contains $x_1^6,x_2^6,x_3^6$, so the minors have no common nonzero complex zero and $\rank DF_t(x)\geq2$ for $x\ne0$.
+\end{proof}
+
+In particular, the nets satisfying the rank hypothesis of Proposition~\ref{prop:degree} are dense in $D$; the exceptional locus is contained in the closed set of nets having a real point where the Jacobian matrix has rank at most one.
+
+\begin{proof}[Proof of the main theorem]
+Suppose $p\in\mathcal C\setminus\Sig$. An extreme ray generator $\ell\in\Sig^*$ satisfies $\ell(p)<0$. It cannot be a point evaluation by~\eqref{eq:nonnegative}; hence $\ell=c\ell_{W_0}$ for some $c>0$ and $W_0\in D$. Choose $t_k\to0$ as in Proposition~\ref{prop:density}. Proposition~\ref{prop:degree} and Proposition~\ref{prop:pencil} give $\ell_{W_{t_k}}(p)\geq0$. Continuity of $W\mapsto\ell_W$ gives $\ell_{W_{t_k}}\to\ell_{W_0}$, so $\ell_{W_0}(p)\geq0$, a contradiction.
+\end{proof}
+
+\begin{corollary}
+The dual cone $\Sig^*$ is contained in the closed cone generated by the functionals $p\mapsto D^2p(a)[b,b]$. Indeed, the main theorem gives $\Sig^*\subseteq\mathcal C^*$, and $\mathcal C^*$ is precisely this closed cone by bipolarity.
+\end{corollary}
+
+\section{The explicit counterexample}
+\label{sec:counterexample}
+Let $k=1+\sqrt2$ and define $f_1,f_2,f_3,W,F$ as in the introduction. Conjecture~7.3 of \cite{Blekherman2012} (arXiv v2 numbering; the printed $H_{n,2d}$ is a misprint for $H_{n,d}$) states: \emph{Suppose that for the cases $(3,6)$ and $(4,4)$, $W$ is an $n$-dimensional subspace of $H_{n,d}$ such that $V_\C(W)=\varnothing$ and any collection of forms $f_1,\ldots,f_{n-1}$ intersecting transversely in $W$ has at most $1$ complex pair of zeroes. Then there exist forms $f_1,\ldots,f_{n-1}\in W$ intersecting transversely in only real points.} For $(3,6)$, transverse intersection means nine distinct common zeros \cite[Lemma~2.8]{Blekherman2012}.
+
+\subsection{No common complex zero}
+Suppose $(x,y,z)\in\C^3$ is a common zero. If $x=0$, then $y(y^2+z^2)=0$ and $z(z^2-ky^2)=0$. If $y=0$ then $z=0$; if $y\ne0$, then $y^2=-z^2$ and $(1+k)z^3=0$. Thus $y=z=0$. Cyclic symmetry handles $y=0$ and $z=0$. If $xyz\ne0$, put $X=x^2,Y=y^2,Z=z^2$. Then
+\[
+ X+Y-kZ=0,\qquad -kX+Y+Z=0,\qquad X-kY+Z=0.
+\]
+The determinant is $2+3k-k^3=-2k\ne0$, since $k^2=2k+1$ and $k^3=5k+2$. Hence $X=Y=Z=0$, a contradiction.
+
+\subsection{The definite residue form}
+Define $\ell$ on even sextic monomials by
+\begin{align*}
+ \ell(x^6)=\ell(y^6)=\ell(z^6)&=k,\\
+ \ell(x^4y^2)=\ell(y^4z^2)=\ell(z^4x^2)&=1,\\
+ \ell(x^4z^2)=\ell(y^4x^2)=\ell(z^4y^2)&=k-1,\\
+ \ell(x^2y^2z^2)&=1,
+\end{align*}
+and set it to zero on monomials with an odd exponent. It is invariant under cyclic permutation.
+
+Every monomial of $f_1m$, for a cubic monomial $m$, has an odd exponent unless $m\in\{x^3,xy^2,xz^2\}$. For these three monomials, with $X=x^2,Y=y^2,Z=z^2$,
+\begin{align*}
+ \ell(f_1x^3)&=k+1-k(k-1)=0,\\
+ \ell(f_1xy^2)&=1+(k-1)-k=0,\\
+ \ell(f_1xz^2)&=(k-1)+1-k=0.
+\end{align*}
+By cyclic symmetry, $\ell$ vanishes on $W\cdot H_3$. Since $W$ has no common zero, $W\cdot H_3$ has codimension one, so $\ell=\ell_W$ up to scale.
+
+Decompose $H_3$ orthogonally as
+\[
+ P_x\oplus P_y\oplus P_z\oplus\langle xyz\rangle,
+ \qquad P_x=\langle x^3,xy^2,xz^2\rangle,
+\]
+with cyclic images $P_y,P_z$. On $P_x$, the matrix is
+\[
+ \begin{pmatrix}k&1&k-1\\1&k-1&1\\k-1&1&1\end{pmatrix}.
+\]
+Its kernel contains $(1,1,-k)$, and the lower-right $2\times2$ block is positive definite because $k-1>0$ and $k-2=\sqrt2-1>0$. Thus each $P$-block has rank two and is positive semidefinite; the $xyz$ line contributes one positive direction. Therefore $Q_\ell$ is positive semidefinite of rank seven with kernel $W$, and the residue form is definite. The usual order argument shows that $\ell_W$ spans an extreme ray: if $\ell_W=\ell'+\ell''$ with $\ell',\ell''\in\Sig^*$, then $0\preceq Q_{\ell'}\preceq Q_{\ell_W}$, so $Q_{\ell'}$ vanishes on $W$ and $\ell'$ is a multiple of $\ell_W$.
+
+\subsection{The Jacobian has one sign}
+The Jacobian $J=\det DF$ contains only even-exponent monomials. Direct expansion gives
+\begin{align}
+ J(x,y,z)&=-c(x^2,y^2,z^2),\\
+ c(X,Y,Z)&=\frac3k\left[X(Z-kX+k^2Y)^2+Y(X-kY+k^2Z)^2+Z(Y-kZ+k^2X)^2\right]-18XYZ.\label{eq:c1}
+\end{align}
+For $p,q\geq0$,
+\begin{align}
+ c(X,X+p,X+q)&=\frac3k(p-kq)^2(q+k^2p)\\
+ &\quad+X\left[(15k-12)(p^2+q^2)+(30k-42)pq\right]
+ +9(5k-6)\left[(p+q)X^2+X^3\right].\label{eq:c2}
+\end{align}
+The constants $3/k$, $15k-12$, $30k-42$, $5k-6$, and $k^2$ are positive. Hence $c(X,Y,Z)\geq0$ whenever $0\leq X\leq Y,Z$. Cyclic invariance lets us move a smallest coordinate into the first position, proving $c\geq0$ on the positive octant and therefore $J\leq0$ on $\R^3$.
+
+Equality occurs only at the six projective points
+\[
+ [0:\pm\zeta:1],\quad[1:0:\pm\zeta],\quad[\pm\zeta:1:0],\qquad \zeta^2=k,
+\]
+where $DF$ has rank one.
+
+\subsection{Transverse pairs have seven real points}
+Let $g,h\in W$ have nine distinct common zeros. They span a pencil $W_y$ for some $y\in S^2$, and real common zeros correspond to the fibre of $\phi=F/|F|$ over $y$. Since the nine common zeros are distinct, each has intersection multiplicity one, so at each real common zero $x$ the gradients of $g$ and $h$ are linearly independent. By Euler's identity they lie in $x^\perp$, so the block $A$ of Step~2 is invertible and $J(x)=3|F(x)|\det A\ne0$ by~\eqref{eq:jacobian}; by part~(c), $J(x)<0$. Hence $y$ is regular and the degree formula gives
+\[
+ \deg\phi=-N,
+\]
+where $N$ is the number of real common zeros. The definite residue form and the degree argument give $\deg\phi=\pm7$, hence $N=7$. The remaining two points form one complex-conjugate pair.
+
+This proves the theorem. It also shows why the word ``transversely'' is essential. The six pencils through the rank-one points are nontransverse but have all nine intersection points real when counted with multiplicity: one point has multiplicity four and five points are simple. For $p=[0:\zeta:1]$ the pencil is spanned by $f_1$ and $g=2k\zeta f_2+(3k+1)f_3$, both singular at $p$. In coordinates $(x,y,z)=(\zeta X,\zeta Y,Z)$ one has $f_1=k\zeta X(X^2+Y^2-Z^2)$; on $X=0$, $g=(14+10\sqrt2)(Y-Z)^2(Y-rZ)$ with $r=-1+\sqrt2/2$; on the conic, parametrized by $(2st,s^2-t^2,s^2+t^2)$ with $p$ at $t=0$, $g=t^2Q(s,t)$ where $Q(u,1)=-(96+68\sqrt2)u^4+(248+176\sqrt2)u^2-(40+28\sqrt2)$ has four simple real roots, none at $u=0$. Hence $I_p=2+2=4$. The other pencils are images under the symmetries below. Thus the weaker statement obtained by counting multiplicities is not refuted.
+
+The net is invariant under the cyclic permutation of the variables and under all eight sign changes of the coordinates (each $f_i$ goes to $\pm f_i$). Together these symmetries generate a group of order $24$. The numbering of Conjecture 7.3 used here is that of arXiv version 2.
+
+\subsection{Exact verification and scope}
+The identities above and the rank-one calculation are verified by exact arithmetic in $\mathbb Q(\sqrt{k})$. The counterexample checker is \texttt{check\_conj73\_counterexample.py}, and the multiplicity checker is \texttt{check\_rank\_one\_pencils.py}. Both scripts are under \texttt{verification/core/checkers/}. The convex-sextic proof's algebraic identities, the generic net certificate, and the worked nine-point example are verified by \texttt{check\_q2\_convex\_sextic.py} in the same directory. The deductions involving the degree theorem, Bezout, Noether, Chasles, Sard, invariance of domain, and the covering argument are mathematical arguments rather than finite calculations.
+
+The counterexample does not affect the main theorem. The functional associated with this exceptional net is a limit of functionals from definite nets containing a totally real transverse pair, so the closedness argument still proves nonnegativity on convex sextics. The example does not examine the $(4,4)$ case.
+
+\section{Statements and Declarations}
+\paragraph{Funding.} The research of Wenqi Zhu was supported by the Engineering and Physical Sciences Research Council under grant
+EP/Y028872/1, \emph{Mathematical Foundations of Intelligence: An ``Erlangen Programme'' for AI}.
+
+\paragraph{Competing interests.} The authors declare no competing interests.
+
+\paragraph{Data availability.} The exact verification scripts accompany this paper in its repository, \url{https://github.com/erenup/convex-ternary-sextics-sos}.
+
+\paragraph{Use of AI tools.} The authors used AI tools (Codex and Claude Code) in the preparation of this work. The authors reviewed all content and take full responsibility for it.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

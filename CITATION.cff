@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Convex Ternary Sextics and a Counterexample to Blekherman's Conjecture 7.3"
+version: "1.0"
+message: "If you use this work, please cite it using these metadata."
+authors:
+  - family-names: "Zhu"
+    given-names: "Wenqi"
+  - family-names: "Wei"
+    given-names: "Jingjing"
+  - family-names: "Zou"
+    given-names: "Kai"
+  - family-names: "Nie"
+    given-names: "Ping"
+repository-code: "https://github.com/erenup/convex-ternary-sextics-sos"
+license: MIT
+type: software
+date-released: 2026-12-03

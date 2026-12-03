@@ -1,0 +1,31 @@
+[T0] arithmetic in Q(sqrt2); k = 1 + sqrt2
+  ok    T0a k^2 = 2k+1, k^3 = 5k+2, 1/k = k-2, sqrt2^2 = 2
+  ok    T0b sign routine: 3-2sqrt2 > 0, 7-5sqrt2 < 0, -1+sqrt2 > 0, -3+2sqrt2 < 0
+[T4] cyclic symmetry
+  ok    T4  f1(y,z,x) = f2, f2(y,z,x) = f3, f3(y,z,x) = f1
+[T1] no common zero in P^2(C)
+  ok    T1a det [[1,1,-k],[-k,1,1],[1,-k,1]] = -2k, nonzero
+  ok    T1b W.H_4 = H_7 (rank 36 of 36)
+[T2] the residue form is definite
+  ok    T2a l vanishes on W.H_3 (30 products)
+  ok    T2b W.H_3 has codimension 1 in H_6
+  ok    T2c moment matrix (l(x^(alpha+beta))) is positive semidefinite of rank 7
+  ok    T2d its kernel contains f1, f2, f3
+  ok    T2e block on (x^3, xy^2, xz^2) is [[k,1,k-1],[1,k-1,1],[k-1,1,1]], minor k-2 > 0; l(x^2y^2z^2) = 1
+[T3] J = det DF is <= 0 on R^3
+  ok    T3a J(x,y,z) = -c(x^2,y^2,z^2),  c = (3/k) sum_cyc X (Z - kX + k^2 Y)^2 - 18 XYZ
+  ok    T3b c is invariant under the cyclic shift of (X,Y,Z)
+  ok    T3c c(X,X+p,X+q) = (3/k)(p-kq)^2(q+k^2 p) + X[(15k-12)(p^2+q^2)+(30k-42)pq] + 9(5k-6)[(p+q)X^2 + X^3]
+  ok    T3d the constants 3/k, 15k-12, 30k-42, 5k-6, k^2 are positive
+  ok    T3e c(1,0,k) = 0 and c(1,1,1) = 9(5k-6)
+[T5] rank of DF at (1, 0, zeta), zeta^2 = k
+  ok    T5  all 2x2 minors of DF vanish at (1,0,zeta) and DF is not zero there: rank exactly 1
+[NC] negative controls
+      k = 3: sign J(1,0,0) = -1 , sign J(1,0,3/2) = 1
+  ok    (rejected, as required) NC1 k replaced by 3: the functional no longer vanishes on W.H_3 and J takes both signs
+  ok    (rejected, as required) NC3 l(x^2y^2z^2) replaced by 2: no longer vanishes on W.H_3
+  ok    (rejected, as required) NC4 psd routine: accepts [[1,r],[r,2]], rejects [[1,r],[r,1]] and [[0,1],[1,0]]  (r = sqrt2)
+  ok    (rejected, as required) NC6 identity T3a with -19 XYZ instead of -18 XYZ
+  ok    (rejected, as required) NC7 Fermat net (J = 27 x^2y^2z^2 >= 0): its residue form is not definite
+
+RESULT: ALL CHECKS PASSED

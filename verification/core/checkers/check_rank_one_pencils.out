@@ -1,0 +1,8 @@
+PASS: the second generator annihilates the value at [0:zeta:1]
+PASS: cubic line restriction: four samples certify the displayed factorization
+PASS: the simple line root is distinct from both line-conic intersections
+PASS: degree-six conic restriction: seven samples certify t^2 times the binary quartic
+PASS: nonzero leading coefficient and alternating signs: four distinct simple real roots by evenness
+PASS: only the double line root is on the conic; total multiplicities are 4,1,1,1,1,1
+PASS: two nonzero image coordinates: sign change and cyclic permutation give six distinct pencils
+PASS: negative control: incorrect conic parameter is rejected
